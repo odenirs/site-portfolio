@@ -17,7 +17,7 @@ export const profile = {
   email: 'odenirsoarestech@gmail.com',
   github: 'https://github.com/odenirs',
   linkedin: 'https://www.linkedin.com/in/odenir-soares-b147b4289/',
-  resume: '/Odenir-Soares-Curriculo.pdf',
+  resume: '/CurriculoOdenirSoaresdezembro.pdf',
 }
 
 export const projects = [

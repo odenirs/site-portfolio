@@ -31,5 +31,10 @@ html { background: #f6f6f1; }
 .gallery-content img { display: block; min-width: 0; max-width: calc(100% - 112px); max-height: 70vh; object-fit: contain; }
 .gallery-hint { margin: 14px 0 0; text-align: center; }
 .gallery-description { margin: 12px 0 0; text-align: center; color: #e2ebe3; font-size: 13px; line-height: 1.5; }
+.project-card .champions-note { margin-top: 12px; font-size: 12px; }
+.dashboard-preview .champions-crop, .champions-crop { display: block; position: relative; padding: 0; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #030d30; }
+.dashboard-preview .champions-crop img, .gallery-content .champions-crop img { position: absolute; display: block; width: 133.3%; max-width: none; height: auto; max-height: none; aspect-ratio: auto; left: -4.3%; top: -21%; }
+.gallery-champions { flex: 1 1 auto; max-width: calc(100% - 112px); max-height: 70vh; }
 @media (max-width: 720px) { .dashboard-dialog { padding: 15px; } .gallery-content { gap: 5px; } .gallery-arrow { width: 34px; height: 40px; flex-basis: 34px; } .gallery-content img { max-width: calc(100% - 78px); } }
+@media (max-width: 720px) { .gallery-champions { max-width: calc(100% - 78px); } }
 @media (max-width: 720px) { .project-grid { grid-template-columns: 1fr; } .project-card { padding: 24px; } }

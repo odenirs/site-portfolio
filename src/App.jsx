@@ -9,6 +9,9 @@ import bakeryProducts from './assets/padaria-produtos.jpg'
 import bakeryNewOrder from './assets/padaria-novo-pedido.jpg'
 import bakeryOrders from './assets/padaria-pedidos.jpg'
 import bakeryStock from './assets/padaria-estoque.jpg'
+import championsOverview from './assets/champions-visao-geral.png'
+import championsCentury from './assets/champions-seculo-21.png'
+import championsScorers from './assets/champions-artilheiros.png'
 
 const dashboardPages = [
   { src: salesDashboard, title: 'Visão executiva' },
@@ -23,6 +26,16 @@ const bakeryPages = [
   { src: bakeryOrders, title: 'Pedidos', description: 'Exibe os pedidos e permite acompanhar seus status.' },
   { src: bakeryStock, title: 'Estoque', description: 'Mostra o estoque e registra entradas e movimentações.' },
 ]
+const championsPages = [
+  { src: championsOverview, title: 'Visão geral' },
+  { src: championsCentury, title: 'Século XXI' },
+  { src: championsScorers, title: 'Artilheiros' },
+]
+const galleries = {
+  sales: { title: 'Sales Analytics', imageAlt: 'Dashboard TechStore Brasil', pages: dashboardPages },
+  bakery: { title: 'Padaria Café em Família', imageAlt: 'Sistema da padaria', pages: bakeryPages },
+  champions: { title: 'Champions League', imageAlt: 'Dashboard Champions League', pages: championsPages },
+}
 
 const profile = { name: 'Odenir Soares', location: 'Recife, PE · Brasil', email: 'odenirsoarestch@gmail.com', github: 'https://github.com/odenirs', linkedin: 'https://www.linkedin.com/in/odenir-soares-b147b4289/' }
 const strengths = [
@@ -45,7 +58,8 @@ export default function App() {
   const [salesExpanded, setSalesExpanded] = useState(false)
   const [bakeryExpanded, setBakeryExpanded] = useState(false)
   const dialogRef = useRef(null)
-  const galleryPages = galleryType === 'sales' ? dashboardPages : bakeryPages
+  const gallery = galleries[galleryType]
+  const galleryPages = gallery.pages
   const showPage = (direction) => setDashboardIndex(current => (current + direction + galleryPages.length) % galleryPages.length)
   useEffect(() => {
     const dialog = dialogRef.current
@@ -101,11 +115,20 @@ export default function App() {
           <div className="project-tags"><span>Python</span><span>Streamlit</span><span>SQLite</span><span>Pandas</span><span>Altair</span></div>
           <div className="project-links"><a href="https://github.com/odenirs/padaria" target="_blank" rel="noreferrer">Ver repositório <Arrow /></a><a href="https://padariacafefamilia.streamlit.app" target="_blank" rel="noreferrer">Acessar sistema <Arrow /></a></div>
         </article>
+        <article className="project-card">
+          <div className="project-card-top"><span>03 / ANÁLISE DE DADOS</span><span aria-hidden="true">↗</span></div>
+          <h2>Champions League</h2>
+          <p>Dashboard em Power BI sobre campeões e artilheiros da principal competição europeia de clubes, com um olhar especial para o século XXI.</p>
+          <p className="champions-note">Dados de referência históricos e tabelas parcialmente manuais. O ranking histórico apresenta os 20 maiores artilheiros do recorte adotado.</p>
+          <button type="button" className="dashboard-preview" onClick={() => { setGalleryType('champions'); setDashboardIndex(0); dialogRef.current.showModal() }} aria-label="Abrir galeria do dashboard da Champions League"><span className="champions-crop"><img src={championsOverview} alt="Visão geral do dashboard da Champions League" loading="lazy" /></span><span>Ver as 3 páginas do dashboard ↗</span></button>
+          <div className="project-tags"><span>Power BI</span><span>Power Query</span><span>Visualização de dados</span></div>
+          <div className="project-links"><a href="https://github.com/odenirs/champions-league-power-bi" target="_blank" rel="noreferrer">Ver repositório <Arrow /></a></div>
+        </article>
       </div>
     </section>
     <dialog ref={dialogRef} className="dashboard-dialog" aria-labelledby="dashboard-title" onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close() }}>
-      <div className="gallery-header"><div><p id="dashboard-title">{galleryType === 'sales' ? 'Sales Analytics' : 'Padaria Café em Família'} · {galleryPages[dashboardIndex].title}</p><span>{galleryType === 'sales' ? 'Dados fictícios · ' : ''}{dashboardIndex + 1} / {galleryPages.length}</span></div><button type="button" className="gallery-close" onClick={() => dialogRef.current.close()} aria-label="Fechar galeria">×</button></div>
-      <div className="gallery-content"><button type="button" className="gallery-arrow" onClick={() => showPage(-1)} aria-label="Página anterior">‹</button><img src={galleryPages[dashboardIndex].src} alt={`${galleryType === 'sales' ? 'Dashboard TechStore Brasil' : 'Sistema da padaria'}: ${galleryPages[dashboardIndex].title}`} /><button type="button" className="gallery-arrow" onClick={() => showPage(1)} aria-label="Próxima página">›</button></div>
+      <div className="gallery-header"><div><p id="dashboard-title">{gallery.title} · {galleryPages[dashboardIndex].title}</p><span>{galleryType === 'sales' ? 'Dados fictícios · ' : ''}{dashboardIndex + 1} / {galleryPages.length}</span></div><button type="button" className="gallery-close" onClick={() => dialogRef.current.close()} aria-label="Fechar galeria">×</button></div>
+      <div className="gallery-content"><button type="button" className="gallery-arrow" onClick={() => showPage(-1)} aria-label="Página anterior">‹</button>{galleryType === 'champions' ? <div className="champions-crop gallery-champions"><img src={galleryPages[dashboardIndex].src} alt={`${gallery.imageAlt}: ${galleryPages[dashboardIndex].title}`} /></div> : <img src={galleryPages[dashboardIndex].src} alt={`${gallery.imageAlt}: ${galleryPages[dashboardIndex].title}`} />}<button type="button" className="gallery-arrow" onClick={() => showPage(1)} aria-label="Próxima página">›</button></div>
       {galleryPages[dashboardIndex].description && <p className="gallery-description">{galleryPages[dashboardIndex].description}</p>}
       <p className="gallery-hint">Use as setas para navegar · Esc para fechar</p>
     </dialog>

@@ -37,7 +37,7 @@ const galleries = {
   champions: { title: 'Champions League', imageAlt: 'Dashboard Champions League', pages: championsPages },
 }
 
-const profile = { name: 'Odenir Soares', location: 'Recife, PE · Brasil', email: 'odenirsoarestch@gmail.com', github: 'https://github.com/odenirs', linkedin: 'https://www.linkedin.com/in/odenir-soares-b147b4289/' }
+const profile = { name: 'Odenir Soares', location: 'Olinda, PE · Brasil', email: 'odenirsoarestch@gmail.com', github: 'https://github.com/odenirs', linkedin: 'https://www.linkedin.com/in/odenir-soares-b147b4289/' }
 const strengths = [
   ['Dados', 'SQL, Python, Power BI e Excel para transformar informações em decisões claras.'],
   ['Desenvolvimento', 'React, JavaScript e fundamentos de aplicações web para criar experiências úteis.'],

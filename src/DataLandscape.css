@@ -1,0 +1,89 @@
+.landscape {
+  position: absolute;
+  width: 61%;
+  aspect-ratio: 800 / 560;
+  right: -6%;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: radial-gradient(ellipse at 55% 48%, #99f84414, transparent 60%);
+}
+
+.landscape::before, .landscape canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  mask-image: radial-gradient(ellipse 51% 52% at 51% 50%, #000 48%, transparent 100%);
+}
+
+.landscape::before {
+  content: '';
+  background-image:
+    linear-gradient(#cafa9c0c 1px, transparent 1px),
+    linear-gradient(90deg, #cafa9c0c 1px, transparent 1px);
+  background-size: 8% 11.43%;
+  mask-image: radial-gradient(ellipse 58% 58% at center, #000 45%, transparent 100%);
+}
+
+.marker {
+  --length: clamp(30px, 4vw, 64px);
+  position: absolute;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  translate: -50% -50%;
+  background: #efffbe;
+  box-shadow: 0 0 6px 3px #b3ff53a6, 0 0 26px 7px #b1ff4299;
+}
+
+.marker::before, .marker::after {
+  content: '';
+  position: absolute;
+}
+
+.marker::before {
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid #d7ff87aa;
+}
+
+.marker::after {
+  bottom: 100%;
+  left: calc(50% - .5px);
+  width: 1px;
+  height: var(--length);
+  background: linear-gradient(#cafa9c80, #e9ffa9);
+}
+
+.marker span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--length));
+  transform: translateX(-50%);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 14px var(--mono);
+  color: #f2f6f1;
+  padding: 10px 15px;
+  border-radius: 9px;
+  border: 1px solid #a0bf9747;
+  background: linear-gradient(130deg, #202a26fa, #0e1512ed);
+  box-shadow: 0 8px 20px #0003, inset 0 1px #fff1;
+}
+
+.marker:last-child { --length: clamp(50px, 5.2vw, 78px); }
+
+@media (max-width: 1050px) {
+  .marker { --length: 30px; }
+  .marker span { gap: 6px; font-size: 12px; padding: 8px 10px; }
+  .marker span svg { width: 16px; height: 16px; }
+}
+
+@media (max-width: 760px) {
+  .landscape { position: relative; width: min(115%, 550px); top: auto; right: auto; transform: none; margin: 43px auto -22px; flex-shrink: 0; }
+  .marker, .marker:last-child { --length: 25px; width: 6px; height: 6px; }
+  .marker span { font-size: 11px; padding: 6px 9px; }
+}

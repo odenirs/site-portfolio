@@ -1,144 +1,205 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import {
+  ArrowDown, ArrowUp, ArrowUpRight, ChartNoAxesCombined, Check, CodeXml,
+  Copy, Database, Download, Mail, MapPin, Menu, X,
+} from 'lucide-react'
+import { GitHub, LinkedIn } from './Icons'
+import DataLandscape from './DataLandscape'
+import Projects from './Projects'
+import { profile, timeline } from './portfolio'
 import './App.css'
-import salesDashboard from './assets/sales-analytics-dashboard.png'
-import productsDashboard from './assets/produtos-regioes.png'
-import clientsDashboard from './assets/vendas-clientes.png'
-import profitDashboard from './assets/rentabilidade.png'
-import bakeryPanel from './assets/padaria-painel.jpg'
-import bakeryProducts from './assets/padaria-produtos.jpg'
-import bakeryNewOrder from './assets/padaria-novo-pedido.jpg'
-import bakeryOrders from './assets/padaria-pedidos.jpg'
-import bakeryStock from './assets/padaria-estoque.jpg'
-import championsOverview from './assets/champions-visao-geral.png'
-import championsCentury from './assets/champions-seculo-21.png'
-import championsScorers from './assets/champions-artilheiros.png'
 
-const dashboardPages = [
-  { src: salesDashboard, title: 'Visão executiva' },
-  { src: productsDashboard, title: 'Produtos e regiões' },
-  { src: clientsDashboard, title: 'Vendas e clientes' },
-  { src: profitDashboard, title: 'Rentabilidade' },
+const navigation = [
+  ['inicio', 'Início'],
+  ['projetos', 'Projetos'],
+  ['sobre', 'Sobre'],
+  ['trajetoria', 'Trajetória'],
 ]
-const bakeryPages = [
-  { src: bakeryPanel, title: 'Painel', description: 'Apresenta indicadores de pedidos, faturamento e estoque.' },
-  { src: bakeryProducts, title: 'Produtos', description: 'Permite cadastrar produtos, preços e níveis de estoque.' },
-  { src: bakeryNewOrder, title: 'Novo pedido', description: 'Registra pedidos após o cadastro de produtos.' },
-  { src: bakeryOrders, title: 'Pedidos', description: 'Exibe os pedidos e permite acompanhar seus status.' },
-  { src: bakeryStock, title: 'Estoque', description: 'Mostra o estoque e registra entradas e movimentações.' },
+
+const skills = [
+  { title: 'Análise de dados', icon: Database, tools: 'Python, SQL, Pandas, SQLite e Excel' },
+  { title: 'Visualização de dados', icon: ChartNoAxesCombined, tools: 'Power BI, Power Query e Altair' },
+  { title: 'Desenvolvimento web', icon: CodeXml, tools: 'React, JavaScript, Streamlit e Git' },
 ]
-const championsPages = [
-  { src: championsOverview, title: 'Visão geral' },
-  { src: championsCentury, title: 'Século XXI' },
-  { src: championsScorers, title: 'Artilheiros' },
-]
-const galleries = {
-  sales: { title: 'Sales Analytics', imageAlt: 'Dashboard TechStore Brasil', pages: dashboardPages },
-  bakery: { title: 'Padaria Café em Família', imageAlt: 'Sistema da padaria', pages: bakeryPages },
-  champions: { title: 'Champions League', imageAlt: 'Dashboard Champions League', pages: championsPages },
+
+function Header() {
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('inicio')
+  const close = () => setOpen(false)
+
+  useEffect(() => {
+    const sections = [...document.querySelectorAll('main > section')]
+    function update() {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      const current = sections.findLast(section => section.getBoundingClientRect().top <= window.innerHeight * 0.33)
+      setActive(atBottom ? 'contato' : current?.id || 'inicio')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  return (
+    <header className="header" onKeyDown={event => { if (event.key === 'Escape') close() }}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close() }}>
+      <div className="wrap header-inner">
+        <a className="brand" href="#inicio" aria-label="Odenir Soares, início" onClick={close}>
+          <img src="/os-icon.svg" width="42" height="42" alt="" />
+          <span>odenir<span>.</span>soares</span>
+        </a>
+        <button className="menu-button" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-controls="nav"
+          aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <nav id="nav" className={open ? 'nav open' : 'nav'} aria-label="Navegação principal">
+          {navigation.map(([id, label]) => (
+            <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined} onClick={close}>{label}</a>
+          ))}
+        </nav>
+        <a className="button nav-contact" href="#contato" onClick={close}>
+          Vamos conversar <ArrowUpRight size={18} />
+        </a>
+      </div>
+    </header>
+  )
 }
 
-const profile = { name: 'Odenir Soares', location: 'Olinda, PE · Brasil', email: 'odenirsoarestch@gmail.com', github: 'https://github.com/odenirs', linkedin: 'https://www.linkedin.com/in/odenir-soares-b147b4289/' }
-const strengths = [
-  ['Dados', 'SQL, Python, Power BI e Excel para transformar informações em decisões claras.'],
-  ['Desenvolvimento', 'React, JavaScript e fundamentos de aplicações web para criar experiências úteis.'],
-  ['Aprendizado contínuo', 'Formação em Sistemas de Informação e estudos constantes em dados e qualidade de software.'],
-]
-const skills = ['Python', 'SQL', 'Power BI', 'Excel', 'JavaScript', 'React', 'Git', 'Pandas']
-const education = [
-  { date: '2024 — 2027', title: 'Bacharelado em Sistemas de Informação', org: 'UNINASSAU', text: 'Em andamento · previsão de conclusão em 2027.2' },
-  { date: '2025', title: 'SQL para Análise de Dados', org: 'Udemy', text: 'Do básico ao avançado' },
-  { date: '2025', title: 'Power BI Completo', org: 'Udemy', text: 'Do básico ao avançado' },
-]
-function Arrow() { return <span aria-hidden="true">↗</span> }
+function ResumeLink() {
+  return <a className="button secondary" href={profile.resume} download><Download size={18} /> Baixar currículo</a>
+}
 
-export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [dashboardIndex, setDashboardIndex] = useState(0)
-  const [galleryType, setGalleryType] = useState('sales')
-  const [salesExpanded, setSalesExpanded] = useState(false)
-  const [bakeryExpanded, setBakeryExpanded] = useState(false)
-  const [championsExpanded, setChampionsExpanded] = useState(false)
-  const dialogRef = useRef(null)
-  const gallery = galleries[galleryType]
-  const galleryPages = gallery.pages
-  const showPage = (direction) => setDashboardIndex(current => (current + direction + galleryPages.length) % galleryPages.length)
-  useEffect(() => {
-    const dialog = dialogRef.current
-    const handleKey = (event) => {
-      if (!dialog.open) return
-      if (event.key === 'ArrowRight') setDashboardIndex(current => (current + 1) % galleryPages.length)
-      if (event.key === 'ArrowLeft') setDashboardIndex(current => (current - 1 + galleryPages.length) % galleryPages.length)
-    }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
-  }, [galleryPages.length])
-  const closeMenu = () => setMenuOpen(false)
-  return <main>
-    <header className="header">
-      <a className="brand" href="#inicio" aria-label="Página inicial de Odenir Soares" onClick={closeMenu}><span className="brand-mark">OS</span><span>odenir.soares</span></a>
-      <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Abrir menu"><span /> <span /></button>
-      <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegação principal">
-        <a href="#sobre" onClick={closeMenu}>Sobre</a><a href="#competencias" onClick={closeMenu}>Competências</a><a href="#projetos" onClick={closeMenu}>Projetos</a><a href="#trajetoria" onClick={closeMenu}>Trajetória</a><a className="nav-contact" href={`mailto:${profile.email}`}>Vamos conversar <Arrow /></a>
-      </nav>
-    </header>
-    <section className="hero" id="inicio">
-      <div className="hero-copy"><p className="eyebrow"><span /> Disponível para oportunidades</p><h1>Dados que orientam.<br /><em>Produtos que resolvem.</em></h1><p className="intro">Sou <strong>{profile.name}</strong>, estudante de Sistemas de Informação com foco em análise de dados e desenvolvimento. Transformo problemas do dia a dia em soluções claras, úteis e bem executadas.</p><div className="hero-actions"><a className="button button-primary" href={`mailto:${profile.email}`}>Entrar em contato <Arrow /></a><a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer">Ver LinkedIn <Arrow /></a></div></div>
-      <aside className="profile-card" aria-label="Resumo profissional"><div className="profile-top"><span className="availability" /> PERFIL PROFISSIONAL</div><div className="monogram">OS</div><p className="profile-role">Dados & Desenvolvimento</p><dl><div><dt>Base</dt><dd>{profile.location}</dd></div><div><dt>Formação</dt><dd>Sistemas de Informação</dd></div><div><dt>Foco</dt><dd>Análise de dados & web</dd></div></dl></aside>
-    </section>
-    <section className="statement" id="sobre"><p className="section-label">01 / SOBRE MIM</p><div><h2>Curiosidade técnica<br />com propósito prático.</h2><p>Gosto de investigar dados, entender o que está por trás de um problema e comunicar uma solução de forma objetiva. Minha formação une raciocínio analítico e desenvolvimento de software — duas frentes que uso para construir entregas que façam sentido para pessoas e negócios.</p><a className="text-link" href={profile.github} target="_blank" rel="noreferrer">Acompanhar no GitHub <Arrow /></a></div></section>
-    <section className="section" id="competencias"><p className="section-label">02 / O QUE EU FAÇO</p><div className="strengths">{strengths.map(([title, description], index) => <article key={title} className="strength"><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div><div className="skill-row" aria-label="Tecnologias e ferramentas">{skills.map(skill => <span key={skill}>{skill}</span>)}</div></section>
-    <section className="section work" id="projetos">
-      <div className="section-heading"><p className="section-label">03 / PROJETOS</p><p>Projetos que conectam análise de dados, visualização e desenvolvimento de soluções.</p></div>
-      <div className="project-grid">
-        <article className="project-card">
-          <div className="project-card-top"><span>01 / ANÁLISE DE DADOS</span><span aria-hidden="true">↗</span></div>
-          <h2>Sales Analytics</h2>
-          <p>Análise de vendas de uma loja fictícia de tecnologia, da preparação dos dados a um dashboard de indicadores comerciais e rentabilidade.</p>
-          <div id="sales-details" className="project-details" hidden={!salesExpanded}>
-            <p>Com <strong>Python e Pandas</strong>, os dados foram gerados, tratados e analisados. <strong>SQL e SQLite</strong> apoiaram a organização e as consultas; no <strong>Power BI</strong>, um dashboard reúne vendas, produtos, clientes e margens.</p>
-            <p>Projeto de portfólio com empresa e dados fictícios, cobrindo 2024 e 2025.</p>
+function SocialLinks() {
+  return (
+    <div className="socials">
+      <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHub size={21} /></a>
+      <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedIn /></a>
+      <a href={'mailto:' + profile.email} aria-label="Enviar e-mail"><Mail size={22} /></a>
+    </div>
+  )
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="inicio" aria-labelledby="name">
+      <div className="wrap hero-inner">
+        <div className="hero-copy">
+          <p className="availability"><span />Disponível para estágio</p>
+          <h1 id="name">{profile.name}<span>.</span></h1>
+          <p className="role">Análise de Dados <span>&amp;</span> Desenvolvimento</p>
+          <p className="intro">Estudo Sistemas de Informação na UNINASSAU. Crio dashboards e aplicações para entender vendas, acompanhar pedidos e controlar estoques.</p>
+          <div className="actions">
+            <a className="button primary" href="#projetos">Ver projetos <ArrowDown size={18} /></a>
+            <ResumeLink />
           </div>
-          <button type="button" className="project-more" aria-expanded={salesExpanded} aria-controls="sales-details" onClick={() => setSalesExpanded(!salesExpanded)}>{salesExpanded ? 'Ver menos −' : 'Ver mais +'}</button>
-          <button type="button" className="dashboard-preview" onClick={() => { setGalleryType('sales'); setDashboardIndex(0); dialogRef.current.showModal() }} aria-label="Abrir galeria do dashboard"><img src={salesDashboard} alt="Visão executiva do dashboard TechStore Brasil com indicadores e gráficos de vendas" loading="lazy" /><span>Ver as 4 páginas do dashboard · dados fictícios ↗</span></button>
-          <div className="project-tags"><span>Python</span><span>Pandas</span><span>SQL</span><span>SQLite</span><span>Power BI</span></div>
-          <div className="project-links"><a href="https://github.com/odenirs/sales-analytics" target="_blank" rel="noreferrer">Ver repositório <Arrow /></a></div>
-        </article>
-        <article className="project-card">
-          <div className="project-card-top"><span>02 / APLICAÇÃO WEB</span><span aria-hidden="true">↗</span></div>
-          <h2>Padaria Café em Família</h2>
-          <p>Sistema acadêmico de gestão para padaria, com controle de pedidos e estoque, cadastro de produtos e painel de indicadores.</p>
-          <div id="bakery-details" className="project-details" hidden={!bakeryExpanded}>
-            <p>Desenvolvido com <strong>Python e Streamlit</strong>, o sistema acompanha pedidos por status e registra movimentações de estoque. <strong>SQLite</strong> armazena os dados, enquanto <strong>Pandas e Altair</strong> apoiam os indicadores e gráficos.</p>
-            <p>Projeto acadêmico de Sistemas de Informação, com alerta de estoque baixo e baixa automática ao entregar um pedido.</p>
+          <div className="hero-info">
+            <SocialLinks />
+            <span className="location"><MapPin size={16} />{profile.location}</span>
           </div>
-          <button type="button" className="project-more" aria-expanded={bakeryExpanded} aria-controls="bakery-details" onClick={() => setBakeryExpanded(!bakeryExpanded)}>{bakeryExpanded ? 'Ver menos −' : 'Ver mais +'}</button>
-          <button type="button" className="dashboard-preview" onClick={() => { setGalleryType('bakery'); setDashboardIndex(0); dialogRef.current.showModal() }} aria-label="Abrir galeria do sistema da padaria"><img src={bakeryPanel} alt="Painel do sistema Padaria Café em Família" loading="lazy" /><span>Ver as 5 telas do sistema ↗</span></button>
-          <div className="project-tags"><span>Python</span><span>Streamlit</span><span>SQLite</span><span>Pandas</span><span>Altair</span></div>
-          <div className="project-links"><a href="https://github.com/odenirs/padaria" target="_blank" rel="noreferrer">Ver repositório <Arrow /></a><a href="https://padariacafefamilia.streamlit.app" target="_blank" rel="noreferrer">Acessar sistema <Arrow /></a></div>
-        </article>
-        <article className="project-card">
-          <div className="project-card-top"><span>03 / ANÁLISE DE DADOS</span><span aria-hidden="true">↗</span></div>
-          <h2>Champions League</h2>
-          <p>Dashboard em Power BI sobre campeões e artilheiros da principal competição europeia de clubes, com um olhar especial para o século XXI.</p>
-          <div id="champions-details" className="project-details" hidden={!championsExpanded}>
-            <p>O <strong>Power BI</strong> apresenta campeões por temporada, títulos por clube e país e rankings de artilheiros, com preparação de dados no <strong>Power Query</strong>.</p>
-            <p>As bases não são atualizadas automaticamente e algumas tabelas foram preenchidas manualmente. O ranking histórico reúne 20 jogadores e utiliza um critério diferente do recorte a partir de 1992.</p>
-          </div>
-          <button type="button" className="project-more" aria-expanded={championsExpanded} aria-controls="champions-details" onClick={() => setChampionsExpanded(!championsExpanded)}>{championsExpanded ? 'Ver menos −' : 'Ver mais +'}</button>
-          <button type="button" className="dashboard-preview" onClick={() => { setGalleryType('champions'); setDashboardIndex(0); dialogRef.current.showModal() }} aria-label="Abrir galeria do dashboard da Champions League"><span className="champions-crop"><img src={championsOverview} alt="Visão geral do dashboard da Champions League" loading="lazy" /></span><span>Ver as 3 páginas do dashboard ↗</span></button>
-          <div className="project-tags"><span>Power BI</span><span>Power Query</span><span>Visualização de dados</span></div>
-          <div className="project-links"><a href="https://github.com/odenirs/champions-league-power-bi" target="_blank" rel="noreferrer">Ver repositório <Arrow /></a></div>
-        </article>
+        </div>
+        <DataLandscape />
       </div>
     </section>
-    <dialog ref={dialogRef} className="dashboard-dialog" aria-labelledby="dashboard-title" onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close() }}>
-      <div className="gallery-header"><div><p id="dashboard-title">{gallery.title} · {galleryPages[dashboardIndex].title}</p><span>{galleryType === 'sales' ? 'Dados fictícios · ' : ''}{dashboardIndex + 1} / {galleryPages.length}</span></div><button type="button" className="gallery-close" onClick={() => dialogRef.current.close()} aria-label="Fechar galeria">×</button></div>
-      <div className="gallery-content"><button type="button" className="gallery-arrow" onClick={() => showPage(-1)} aria-label="Página anterior">‹</button>{galleryType === 'champions' ? <div className="champions-crop gallery-champions"><img src={galleryPages[dashboardIndex].src} alt={`${gallery.imageAlt}: ${galleryPages[dashboardIndex].title}`} /></div> : <img src={galleryPages[dashboardIndex].src} alt={`${gallery.imageAlt}: ${galleryPages[dashboardIndex].title}`} />}<button type="button" className="gallery-arrow" onClick={() => showPage(1)} aria-label="Próxima página">›</button></div>
-      {galleryPages[dashboardIndex].description && <p className="gallery-description">{galleryPages[dashboardIndex].description}</p>}
-      <p className="gallery-hint">Use as setas para navegar · Esc para fechar</p>
-    </dialog>
-    <section className="section timeline-section" id="trajetoria"><p className="section-label">04 / TRAJETÓRIA</p><div className="timeline"><article><div className="date">2021 — 2022</div><div><h3>Jovem Aprendiz</h3><p className="org">Compesa</p><p>Apoio em rotinas administrativas e controle de documentos.</p></div></article>{education.map(item => <article key={item.title}><div className="date">{item.date}</div><div><h3>{item.title}</h3><p className="org">{item.org}</p><p>{item.text}</p></div></article>)}</div></section>
-    <section className="contact" id="contato"><p className="section-label">05 / CONTATO</p><h2>Vamos construir<br /><em>algo útil juntos.</em></h2><p>Estou aberto a oportunidades de estágio e projetos nas áreas de dados e desenvolvimento.</p><a className="button button-primary" href={`mailto:${profile.email}`}>{profile.email} <Arrow /></a></section>
-    <footer><span>© {new Date().getFullYear()} {profile.name}</span><span>{profile.location}</span><div><a href={profile.github} target="_blank" rel="noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></div></footer>
-  </main>
+  )
+}
+
+function About() {
+  return (
+    <section className="section" id="sobre" aria-labelledby="about-title">
+      <div className="wrap split">
+        <div className="bio">
+          <h2 id="about-title" className="title">Sobre mim<span>.</span></h2>
+          <p>Gosto de começar uma análise com uma pergunta simples. Na TechStore, por exemplo, quis saber se os produtos que mais vendem também têm a maior margem.</p>
+          <p>Em Sistemas de Informação, combino esse olhar para os números com a programação. Também busco formas de simplificar tarefas, como atualizar o estoque de uma padaria quando um pedido é entregue.</p>
+          <a className="inline-link" href={profile.linkedin} rel="noreferrer" target="_blank"><LinkedIn /> Ver perfil no LinkedIn <ArrowUpRight size={17} /></a>
+        </div>
+        <div className="skills" id="competencias">
+          {skills.map(({ title, icon: Icon, tools }) => (
+            <div key={title}>
+              <span className="skill-icon"><Icon /></span>
+              <div><h3>{title}</h3><p>{tools}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Timeline() {
+  return (
+    <section className="section" id="trajetoria" aria-labelledby="timeline-title">
+      <div className="wrap split">
+        <div>
+          <h2 className="title" id="timeline-title">Trajetória<span>.</span></h2>
+          <ResumeLink />
+        </div>
+        <ol className="timeline">
+          {timeline.map(({ date, title, org, description }) => (
+            <li key={title}>
+              <div className="history-line"><span>{date}</span> {org}</div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function Contact() {
+  const [message, setMessage] = useState('')
+  useEffect(() => {
+    if (!message) return
+    const timer = window.setTimeout(() => setMessage(''), 3500)
+    return () => window.clearTimeout(timer)
+  }, [message])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setMessage('E-mail copiado')
+    } catch {
+      setMessage('Selecione o endereço acima para copiar.')
+    }
+  }
+
+  return (
+    <section className="section contact" id="contato" aria-labelledby="contact-title">
+      <div className="wrap">
+        <h2 className="title" id="contact-title">Vamos conversar<span>?</span></h2>
+        <p>Busco um estágio em análise de dados, BI ou desenvolvimento.</p>
+        <div className="contact-actions">
+          <a className="button primary" href={'mailto:' + profile.email}><Mail size={19} />{profile.email}</a>
+          <button className="icon-button" onClick={copy} aria-label="Copiar e-mail" title="Copiar e-mail">
+            {message === 'E-mail copiado' ? <Check size={19} /> : <Copy size={19} />}
+          </button>
+        </div>
+        <span role="status">{message}</span>
+      </div>
+    </section>
+  )
+}
+
+export default function App() {
+  return (
+    <>
+      <a className="skip" href="#projetos">Pular para projetos</a>
+      <Header />
+      <main>
+        <Hero />
+        <Projects />
+        <About />
+        <Timeline />
+        <Contact />
+      </main>
+      <footer className="wrap footer">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <SocialLinks />
+        <a href="#inicio">Voltar ao topo <ArrowUp size={16} /></a>
+      </footer>
+    </>
+  )
 }

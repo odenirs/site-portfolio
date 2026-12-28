@@ -57,6 +57,7 @@ export default function App() {
   const [galleryType, setGalleryType] = useState('sales')
   const [salesExpanded, setSalesExpanded] = useState(false)
   const [bakeryExpanded, setBakeryExpanded] = useState(false)
+  const [championsExpanded, setChampionsExpanded] = useState(false)
   const dialogRef = useRef(null)
   const gallery = galleries[galleryType]
   const galleryPages = gallery.pages
@@ -119,7 +120,11 @@ export default function App() {
           <div className="project-card-top"><span>03 / ANÁLISE DE DADOS</span><span aria-hidden="true">↗</span></div>
           <h2>Champions League</h2>
           <p>Dashboard em Power BI sobre campeões e artilheiros da principal competição europeia de clubes, com um olhar especial para o século XXI.</p>
-          <p className="champions-note">Dados de referência históricos e tabelas parcialmente manuais. O ranking histórico apresenta os 20 maiores artilheiros do recorte adotado.</p>
+          <div id="champions-details" className="project-details" hidden={!championsExpanded}>
+            <p>O <strong>Power BI</strong> apresenta campeões por temporada, títulos por clube e país e rankings de artilheiros, com preparação de dados no <strong>Power Query</strong>.</p>
+            <p>As bases não são atualizadas automaticamente e algumas tabelas foram preenchidas manualmente. O ranking histórico reúne 20 jogadores e utiliza um critério diferente do recorte a partir de 1992.</p>
+          </div>
+          <button type="button" className="project-more" aria-expanded={championsExpanded} aria-controls="champions-details" onClick={() => setChampionsExpanded(!championsExpanded)}>{championsExpanded ? 'Ver menos −' : 'Ver mais +'}</button>
           <button type="button" className="dashboard-preview" onClick={() => { setGalleryType('champions'); setDashboardIndex(0); dialogRef.current.showModal() }} aria-label="Abrir galeria do dashboard da Champions League"><span className="champions-crop"><img src={championsOverview} alt="Visão geral do dashboard da Champions League" loading="lazy" /></span><span>Ver as 3 páginas do dashboard ↗</span></button>
           <div className="project-tags"><span>Power BI</span><span>Power Query</span><span>Visualização de dados</span></div>
           <div className="project-links"><a href="https://github.com/odenirs/champions-league-power-bi" target="_blank" rel="noreferrer">Ver repositório <Arrow /></a></div>

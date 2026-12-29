@@ -155,6 +155,12 @@ export default function Projects() {
   const [gallery, setGallery] = useState(null)
   const visible = projects.filter(project => selected === filters[0] || selected === project.category)
 
+  useEffect(() => {
+    if (window.location.hash === '#projetos') {
+      document.getElementById('projetos')?.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [])
+
   return (
     <section id="projetos" className="section work" aria-labelledby="work-title">
       <div className="wrap">

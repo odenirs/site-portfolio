@@ -110,7 +110,7 @@ function ProjectCard({ project, open }) {
   const { id, name, tags, summary, details, finding, pages, cover = 0 } = project
 
   return (
-    <article className="project-card">
+    <article className={project.featured ? 'project-card featured' : 'project-card'}>
       <button className={'preview ' + id} onClick={open} aria-label={'Abrir galeria de ' + name + ', ' + pages.length + ' imagens'}>
         <span className="preview-frame">
           <img src={pages[cover].src} alt="" loading="lazy" />
@@ -119,6 +119,7 @@ function ProjectCard({ project, open }) {
         <span className="expand-icon"><Expand size={18} /></span>
       </button>
       <div className="project-content">
+        {project.status && <span className="project-status">{project.status}</span>}
         <div className="project-tags">
           {tags.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}
         </div>
@@ -137,7 +138,9 @@ function ProjectCard({ project, open }) {
           <a href={profile.github + '/' + project.repo} target="_blank" rel="noreferrer" aria-label={'Código de ' + name + ' no GitHub'}>
             <GitHub size={17} /> Código
           </a>
-          {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Abrir sistema <ArrowUpRight size={17} /></a>}
+          {project.demo && <a className="project-demo" href={project.demo} target="_blank" rel="noreferrer">
+            {project.demoLabel ?? 'Abrir sistema'} <ArrowUpRight size={17} />
+          </a>}
           <button onClick={open} aria-label={'Ver telas de ' + name}><Images size={16} /> Galeria</button>
         </div>
       </div>

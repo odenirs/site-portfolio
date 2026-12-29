@@ -1,3 +1,6 @@
+import gitTimeTree from './assets/gittime-arvore.jpg'
+import gitTimeCommit from './assets/gittime-commit.jpg'
+import gitTimeGitHub from './assets/gittime-github.jpg'
 import salesOverview from './assets/sales-analytics-dashboard.png'
 import salesProducts from './assets/produtos-regioes.png'
 import salesClients from './assets/vendas-clientes.png'
@@ -21,6 +24,25 @@ export const profile = {
 }
 
 export const projects = [
+  {
+    id: 'gittime',
+    name: 'GitTime — Árvore do Tempo',
+    featured: true,
+    status: 'MVP em desenvolvimento',
+    category: 'Desenvolvimento',
+    repo: 'GitTime',
+    demo: 'https://gittime-odenirs.vercel.app/',
+    demoLabel: 'Abrir GitTime',
+    summary: 'Criei uma árvore interativa que mostra como um projeto evolui no GitHub. Cada ponto é um commit. Selecione um deles para ver quais arquivos mudaram.',
+    details: 'O GitTime consulta a API do GitHub e reproduz até 16 commits recentes de um repositório público. Dá para pausar a animação, ajustar a velocidade e acompanhar um merge.',
+    finding: 'Usei SVG para ligar cada commit aos seus antecessores e Canvas para desenhar a copa e as raízes da árvore.',
+    tags: ['React', 'TypeScript', 'GitHub API', 'Canvas', 'SVG', 'Vite'],
+    pages: [
+      { src: gitTimeTree, title: 'Do primeiro commit à versão 1.0', description: 'A demonstração usa 12 commits fictícios. O ramo azul mostra uma funcionalidade que depois entra na linha principal.' },
+      { src: gitTimeCommit, title: 'Detalhes de um commit', description: 'O oitavo commit da demonstração adiciona 86 linhas e remove 12 em três arquivos.' },
+      { src: gitTimeGitHub, title: 'O GitTime visto pelo próprio GitTime', description: 'A árvore mostra os quatro primeiros commits do projeto, carregados diretamente do GitHub.' },
+    ],
+  },
   {
     id: 'sales',
     name: 'Sales Analytics',

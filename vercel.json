@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/padaria/:path*",
+      "destination": "https://cafeemfamilia.vercel.app/",
+      "permanent": true
+    }
+  ]
+}

@@ -65,7 +65,7 @@ export const projects = [
     name: 'Padaria Café em Família',
     category: 'Desenvolvimento',
     repo: 'sistema-de-gestao-padaria',
-    demo: 'https://odenirsoaresportfolio.vercel.app/padaria/',
+    demo: 'https://cafeemfamilia.vercel.app/',
     demoLabel: 'Testar sistema',
     summary: 'Como evitar que dois atendentes vendam o último croissant? Criei um sistema que reserva os produtos no pedido e registra a saída e o faturamento na entrega.',
     details: 'Na demonstração, você pode acompanhar um pedido no quadro de produção, conferir o estoque e comparar as vendas de até 30 dias. Cada visitante experimenta o sistema com uma cópia independente dos dados fictícios.',

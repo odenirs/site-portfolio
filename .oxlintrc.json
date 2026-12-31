@@ -1,6 +1,5 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": ["public/padaria/main.js"],
   "plugins": ["react", "oxc"],
   "rules": {
     "react/rules-of-hooks": "error",

@@ -10,6 +10,7 @@ import bakeryProducts from './assets/padaria-produtos.jpg'
 import bakeryNewOrder from './assets/padaria-novo-pedido.jpg'
 import bakeryOrders from './assets/padaria-pedidos.jpg'
 import bakeryStock from './assets/padaria-estoque.jpg'
+import bakeryReports from './assets/padaria-relatorios.jpg'
 import championsOverview from './assets/champions-visao-geral.png'
 import championsCentury from './assets/champions-seculo-21.png'
 import championsScorers from './assets/champions-artilheiros.png'
@@ -63,19 +64,20 @@ export const projects = [
     id: 'bakery',
     name: 'Padaria Café em Família',
     category: 'Desenvolvimento',
-    repo: 'padaria',
-    demo: 'https://padariacafefamilia.streamlit.app',
-    summary: 'Criei um sistema para acompanhar pedidos da produção à entrega e atualizar o estoque automaticamente.',
-    details: 'Neste projeto acadêmico, organizei produtos, clientes, pedidos e movimentações em SQLite. O painel mostra as vendas e sinaliza itens com estoque baixo.',
-    finding: 'Uma entrega gera uma única saída de estoque. O sistema bloqueia uma segunda baixa e só soma pedidos entregues ao faturamento.',
-    tags: ['Python', 'Streamlit', 'SQLite', 'Pandas', 'Altair'],
-    cover: 1,
+    repo: 'sistema-de-gestao-padaria',
+    demo: 'https://padariacafefamilia.streamlit.app/',
+    demoLabel: 'Testar sistema',
+    summary: 'Como evitar que dois atendentes vendam o último croissant? Criei um sistema que reserva os produtos no pedido e registra a saída e o faturamento na entrega.',
+    details: 'Na demonstração, você pode acompanhar um pedido no quadro de produção, conferir o estoque e comparar as vendas de até 30 dias. Cada visitante experimenta o sistema com uma cópia independente dos dados fictícios.',
+    finding: 'Testei duas compras simultâneas da última unidade. O SQLite aceitou só uma reserva. Se faltar um item na entrega, o sistema desfaz as outras baixas do pedido.',
+    tags: ['Python', 'React', 'SQLite', 'TypeScript', 'Streamlit', 'Playwright'],
     pages: [
-      { src: bakeryPanel, title: 'Painel', description: 'Pedidos do dia, faturamento e alertas de estoque com gráficos em Altair.' },
-      { src: bakeryProducts, title: 'Produtos', description: 'Cadastro de produtos com preço, quantidade inicial e estoque mínimo.' },
-      { src: bakeryNewOrder, title: 'Novo pedido', description: 'Seleção do cliente e dos produtos com cálculo do valor total do pedido.' },
-      { src: bakeryOrders, title: 'Pedidos', description: 'Acompanhamento dos pedidos recebidos, em produção, prontos e entregues.' },
-      { src: bakeryStock, title: 'Estoque', description: 'Saldo de cada produto e histórico de entradas e saídas.' },
+      { src: bakeryPanel, title: 'Visão geral', description: 'Faturamento de hoje, ticket médio, alertas de reposição e os cinco produtos mais vendidos no período.' },
+      { src: bakeryProducts, title: 'Catálogo', description: 'O catálogo mostra o preço e a quantidade disponível de cada produto após descontar as reservas.' },
+      { src: bakeryNewOrder, title: 'Novo pedido', description: 'Ao escolher os itens, o atendente vê o valor total e quantas unidades ainda pode vender.' },
+      { src: bakeryOrders, title: 'Produção', description: 'O quadro reúne os pedidos recebidos, em produção e prontos para retirada.' },
+      { src: bakeryStock, title: 'Estoque', description: 'A equipe confere as reservas, identifica produtos abaixo do mínimo e registra as reposições.' },
+      { src: bakeryReports, title: 'Relatórios', description: 'A participação de cada produto no faturamento ajuda a planejar a próxima fornada. Os dados podem ser exportados em CSV.' },
     ],
   },
   {
